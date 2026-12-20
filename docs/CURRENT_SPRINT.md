@@ -1,6 +1,6 @@
 # Current Sprint
 
-Last updated: 2026-11-18
+Last updated: 2026-12-20
 Sprint: 2, the design items
 State: ready
 
@@ -32,11 +32,10 @@ has cooked one plan from it on a phone.
 
 ## Execution order
 
-1. Owner merges the `fix/next-rce-e2e-sprint` pull request (it deploys).
-2. `/next P3.3`: the plan streams in without the page jumping (owner note 2).
-3. `/next P3.4`: the waiting sentences and the heading font (owner note 3).
-4. P3.5 and the speech line in P3.7 wait for the owner's decision.
-5. `/next P2.1`: record the eval baseline on both models.
+1. `/next P3.3`: the plan streams in without the page jumping (owner note 2).
+2. `/next P3.4`: the waiting sentences and the heading font (owner note 3).
+3. P3.5 and the speech line in P3.7 wait for the owner's decision.
+4. `/next P2.1`: record the eval baseline on both models.
 
 ## Acceptance
 

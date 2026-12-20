@@ -21,7 +21,7 @@ SKIP_SLOW=1 bash scripts/gates.sh  # skips e2e and audit, for the inner loop; ne
 bash scripts/gates.sh tests        # one gate
 ```
 
-Gates, in order: `lint`, `format`, `tests` (API); `types`, `unit`, `build`, `e2e` (web); `audit` (both); `docs`. One-time setup:
+Gates, in order: `lint`, `format`, `tests` (API); `types`, `unit`, `build`, `e2e` (web); `audit` (both); `docs`. `audit` ignores a high or critical advisory with no fix only if it is listed in `scripts/audit-ignore.json` (D-012). One-time setup:
 
 ```bash
 python -m venv apps/api/.venv
@@ -85,6 +85,7 @@ spice/
 │   │   │   ├── engine.py     # generation pipeline: cache, budget, prompt, stream, finalize
 │   │   │   ├── llm.py        # OpenAI-compatible client, strict JSON schema (RecipeDraft)
 │   │   │   ├── checks.py     # sanitize + grounding/timeline/diet checks → meta.checks
+│   │   │   ├── foods.py      # floor list of known-food words; engine.py never honours a rejection if one is present (D-011)
 │   │   │   ├── partial_json.py  # parse half-written JSON for streaming snapshots
 │   │   │   ├── mocks.py      # demo-mode plans
 │   │   │   ├── prompts/      # system.md, suggest.md, followup.md

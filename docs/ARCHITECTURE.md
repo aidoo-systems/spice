@@ -1,6 +1,6 @@
 # Architecture
 
-Last updated: 2026-10-13
+Last updated: 2026-12-20
 Status: Accepted
 
 Describes v0.9.0. `CLAUDE.md` holds the file-by-file map and the design rules;
@@ -46,6 +46,8 @@ browser ──POST /api/v1/suggest/stream──▶ Next.js route (apps/web/app/a
 - `routes.py` → `engine.py` → `llm.py`, `checks.py`, `db.py`. Nothing below
   `engine.py` knows about HTTP.
 - `llm.py` is the only file that talks to a model provider.
+- `foods.py` is a floor list of known-food words; `engine.py` never honours a
+  model's `rejection` if the submitted list contains one (D-011).
 - The web app never calls the API directly from the browser; it goes through
   its own `/api/*` proxy, so the browser sees one origin.
 
@@ -117,7 +119,9 @@ Pantry, saved recipes, ratings history and theme live in the browser's
 | Model quality | A fixed eval set against the real model, 90% to pass | CI only, not a gate (D-006) |
 
 `scripts/gates.sh` runs all of the gates. There is no web lint or format gate:
-the frontend has no ESLint or Prettier set up.
+the frontend has no ESLint or Prettier set up. The `audit` gate ignores a
+high or critical advisory with no fix only if it is listed in
+`scripts/audit-ignore.json` (D-012).
 
 ## Performance and reliability budgets
 
